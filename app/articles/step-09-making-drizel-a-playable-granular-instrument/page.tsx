@@ -5,6 +5,7 @@ import Link from "next/link"
 import ArticleTags from "@/components/article-tags"
 import MarkdownArticleContent from "@/components/markdown-article-content"
 import RevealOnView from "@/components/reveal-on-view"
+import VideoExplanation from "@/components/video-explanation"
 
 const articleSource = join(
   process.cwd(),
@@ -59,6 +60,10 @@ export default async function ArticlePage() {
             <div className="my-6 border-t border-neutral-200 dark:border-neutral-800" />
 
             <MarkdownArticleContent source={body} />
+            <VideoExplanation
+              videoId="QI5YQUVpKlY"
+              title="Step 9: Making Drizel a Playable Granular Instrument"
+            />
             <ArticleTags />
           </div>
         </RevealOnView>

@@ -29,6 +29,9 @@ export const metadata: Metadata = {
 }
 
 const drizelArticleHrefs = new Set([
+  "/articles/drizel-steps-12-13-audio-ml-voice-and-text-control",
+  "/articles/step-11-teaching-drizel-where-to-start-a-grain",
+  "/articles/step-10-offline-sample-analysis",
   "/articles/step-09-making-drizel-a-playable-granular-instrument",
   "/articles/step-08-building-a-modulation-system",
   "/articles/step-07-giving-sound-movement-with-modulation",
@@ -54,8 +57,19 @@ export default function DrizelProjectPage() {
         ← Back to projects
       </Link>
 
-      <header className="mt-8 grid items-center gap-8 rounded-2xl border border-border bg-card p-6 text-card-foreground sm:p-10 md:grid-cols-[minmax(0,1fr)_220px]">
-        <div>
+      <header className="relative mt-8 overflow-hidden rounded-2xl border border-border bg-card p-6 text-card-foreground sm:p-10">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.16]">
+          <Image
+            src="/drizel_logo_hollow.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 480px, 50vw"
+            className="object-contain object-right"
+            aria-hidden="true"
+          />
+        </div>
+        <div className="relative max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.28em] text-gradient-secondary">
             Project · In Development
           </p>
@@ -85,16 +99,6 @@ export default function DrizelProjectPage() {
               Connect on LinkedIn
             </a>
           </div>
-        </div>
-        <div className="relative mx-auto aspect-square w-full max-w-[180px]">
-          <Image
-            src="/drizel-logo-large.png"
-            alt="Drizel logo"
-            fill
-            priority
-            sizes="180px"
-            className="object-contain"
-          />
         </div>
       </header>
 

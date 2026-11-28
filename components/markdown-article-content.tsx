@@ -1,3 +1,4 @@
+import { isValidElement, type ReactNode } from "react"
 import { MarkdownAsync, type Components } from "react-markdown"
 import rehypeKatex from "rehype-katex"
 import remarkGfm from "remark-gfm"
@@ -7,8 +8,33 @@ import CodeBlock from "@/components/code-block"
 const linkClass =
   "text-emerald-500 underline decoration-emerald-400/50 underline-offset-4 dark:text-emerald-300"
 const tableClass =
-  "w-full min-w-[36rem] border-collapse text-left font-sans text-lg"
-const cellClass = "p-4"
+  "w-full min-w-[34rem] border-collapse text-left font-sans text-base sm:min-w-[36rem] sm:text-lg"
+const cellClass = "p-2.5 sm:p-4"
+
+function getHeadingText(children: ReactNode): string {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children)
+  }
+
+  if (Array.isArray(children)) {
+    return children.map(getHeadingText).join("")
+  }
+
+  if (isValidElement<{ children?: ReactNode }>(children)) {
+    return getHeadingText(children.props.children)
+  }
+
+  return ""
+}
+
+function getHeadingId(children: ReactNode): string {
+  return getHeadingText(children)
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+}
 
 const components: Components = {
   a: ({ children, href }) => {
@@ -46,22 +72,45 @@ const components: Components = {
     )
   },
   h2: ({ children }) => (
-    <h2 className="pt-4 text-2xl font-semibold text-neutral-900 dark:text-white">
+    <h2
+      id={getHeadingId(children)}
+      className="pt-4 text-2xl font-semibold text-neutral-900 dark:text-white"
+    >
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="pt-4 text-xl font-semibold text-neutral-900 dark:text-white">
+    <h3
+      id={getHeadingId(children)}
+      className="pt-4 text-xl font-semibold text-neutral-900 dark:text-white"
+    >
       {children}
     </h3>
   ),
+  img: ({ alt, src }) =>
+    src === "/aliasing-at-48-khz.svg" ? (
+      <picture className="block dark:bg-black">
+        <img
+          src={src}
+          alt={alt ?? ""}
+          className="block h-auto max-w-full dark:invert dark:hue-rotate-180 dark:brightness-125"
+        />
+      </picture>
+    ) : (
+      <img src={src} alt={alt ?? ""} />
+    ),
   ol: ({ children }) => (
     <ol className="list-decimal space-y-2 pl-6">{children}</ol>
   ),
   p: ({ children }) => <p>{children}</p>,
   pre: ({ children }) => <>{children}</>,
   table: ({ children }) => (
-    <div className="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-white/10">
+    <div
+      className="w-full max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-neutral-200 dark:border-white/10"
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable table"
+    >
       <table className={tableClass}>{children}</table>
     </div>
   ),

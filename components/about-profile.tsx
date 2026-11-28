@@ -37,37 +37,38 @@ export function AboutProfile({ id = "about" }: { id?: string }) {
 
         <div className="min-w-0 w-full">
           <h2 id="about-heading" className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Arjun · əɾ.d͡ʒʊn
+            Arjun <span className="text-lg font-normal text-neutral-400 sm:text-xl md:text-2xl">· əɾ.d͡ʒʊn</span>
           </h2>
 
           <div className="mt-5 space-y-4 text-[15pt] leading-[2.6rem] text-neutral-300 sm:mt-6 sm:space-y-5 sm:text-[1.4625rem] sm:leading-[2.925rem]">
             <p>
               I&apos;m Arjun Shenoy, an audio software engineer and musician from
-              India. My work centres on audio plugin development, audio ML, real-time audio DSP, computational music synthesis, embedded neural networks, game audio design and anything that is related to audio tech.
+              India, interested in digital signal processing, automotive audio,
+              embedded systems and computational music.
             </p>
             <p>
-              I&apos;m currently developing Drizel, a granular synthesizer built
-              around grain scheduling, windowing, sample interpolation, pitch
-              manipulation, and parameter modulation. Through this project,
-              I&apos;m studying audio engine architecture, communication between
-              audio and UI threads, parameter smoothing, MIDI handling, and
-              plugin interface design.
+              I&apos;m currently building <strong>Buss</strong>, an independent C++
+              project exploring automotive audio architecture, multichannel signal
+              routing, real-time DSP, audio middleware and embedded Linux systems.
             </p>
             <p>
-              I&apos;m also expanding into audio machine learning, embedded neural
-              network inference, and game audio. My interests include
-              integrating neural models with DSP, deploying inference under CPU
-              and memory constraints, and designing audio systems with
-              predictable latency and reliable real-time behaviour.
+              Through this project, I&apos;m developing a deeper understanding of
+              audio systems from first principles, with an emphasis on performance,
+              reliability and software architecture.
             </p>
             <p>
-              Sound design, music production, and live performance provide the
-              musical context for this work, alongside my ongoing study of jazz
-              guitar and improvisation. Nu Jazz is the kind of music that I always wanted to make and perform live.
+              Beyond engineering, I&apos;m a self-taught musician exploring jazz,
+              improvisation and music production.
             </p>
             <p>
-              Neural Manacle Blog is my public technical notebook, documenting
-              implementation decisions, DSP theory, experiments, sound design, product philosophy and everything audio tech.
+              <strong>Neural Manacle</strong> is my independent engineering and
+              creative space, where I document experiments, technical decisions
+              and lessons learned along the way.
+            </p>
+            <p>
+              I&apos;m currently seeking professional opportunities in audio software
+              engineering, automotive audio and embedded DSP. I&apos;m always happy
+              to connect, exchange ideas and learn from people working with sound.
             </p>
           </div>
 

@@ -83,6 +83,13 @@ export function getFieldNotes(): FieldNote[] {
 
 export const articles: Article[] = [
   {
+    date: "November 28, 2026",
+    title: "Introducing Buss: Exploring Automotive Audio",
+    href: "/articles/introducing-buss",
+    takeaway: "A first look at Buss, an independent C++ project exploring automotive audio architecture, real-time DSP, multichannel routing and embedded systems.",
+    tags: ["tech", "dsp", "audio", "c++", "automotive", "embedded"],
+  },
+  {
     date: "November 14, 2026",
     title: "Steps 12–13: From Audio ML to Voice and Text Control",
     href: "/articles/drizel-steps-12-13-audio-ml-voice-and-text-control",

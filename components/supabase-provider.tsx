@@ -7,13 +7,12 @@ import {
   mergeArticlesWithLocalFallbacks,
   type Article,
 } from "@/lib/articles"
-import { photos as fallbackPhotos, type Photo } from "@/lib/photography"
 import { siteChanges as fallbackChanges, type SiteChange } from "@/lib/changes"
 import { books as fallbackBooks, type Book } from "@/lib/books"
 
 interface SupabaseDataContextType {
   articles: Article[]
-  photos: Photo[]
+  
   siteChanges: SiteChange[]
   books: Book[]
   loading: boolean
@@ -21,7 +20,6 @@ interface SupabaseDataContextType {
 
 const SupabaseDataContext = React.createContext<SupabaseDataContextType>({
   articles: fallbackArticles,
-  photos: fallbackPhotos,
   siteChanges: fallbackChanges,
   books: fallbackBooks,
   loading: true,
@@ -30,7 +28,6 @@ const SupabaseDataContext = React.createContext<SupabaseDataContextType>({
 export function SupabaseDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = React.useState<Omit<SupabaseDataContextType, 'loading'>>({
     articles: fallbackArticles,
-    photos: fallbackPhotos,
     siteChanges: fallbackChanges,
     books: fallbackBooks,
   })
@@ -55,7 +52,6 @@ export function SupabaseDataProvider({ children }: { children: React.ReactNode }
 
         setData({
           articles: mergeArticlesWithLocalFallbacks(articlesRes.data),
-          photos: photosRes.data && photosRes.data.length > 0 ? photosRes.data : fallbackPhotos,
           siteChanges: changesRes.data && changesRes.data.length > 0 ? changesRes.data : fallbackChanges,
           books: booksRes.data && booksRes.data.length > 0 ? booksRes.data : fallbackBooks,
         })

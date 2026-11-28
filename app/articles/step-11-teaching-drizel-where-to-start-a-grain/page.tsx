@@ -5,6 +5,7 @@ import Link from "next/link"
 import ArticleTags from "@/components/article-tags"
 import MarkdownArticleContent from "@/components/markdown-article-content"
 import RevealOnView from "@/components/reveal-on-view"
+import VideoExplanation from "@/components/video-explanation"
 
 const articleSource = join(
   process.cwd(),
@@ -60,6 +61,11 @@ export default async function ArticlePage() {
             <div className="step-11-equations">
               <MarkdownArticleContent source={body} />
             </div>
+            <VideoExplanation
+              videoId="1_PW4vpKuvc"
+              startAtSeconds={1}
+              title="Step 11: Teaching Drizel Where to Start a Grain — Explanation and Demo"
+            />
             <ArticleTags />
           </div>
         </RevealOnView>

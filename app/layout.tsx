@@ -4,7 +4,6 @@ import Navbar from '../components/navbar'
 import Footer from '@/components/footer'
 import SearchMenu from '@/components/search-menu'
 import { ThemeProvider } from '@/components/theme-provider'
-import { SupabaseDataProvider } from '@/components/supabase-provider'
 import { SpacetimeBackground } from '@/components/spacetime-background'
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
     default: 'Neural Manacle',
     template: '%s | Neural Manacle'
   },
-  description: 'Audio Software Engineer focused on DSP, C++, JUCE, computational music synthesis, and game audio.',
+  description: 'Building and documenting audio systems in C++, exploring real-time DSP, automotive audio, embedded systems, and computational music.',
   metadataBase: new URL('https://neuralmanacle.blog'),
   alternates: {
     canonical: '/',
@@ -58,7 +57,6 @@ html { font-family: var(--font-mono); }
         `}</style>
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased" suppressHydrationWarning={true}>
-        <SupabaseDataProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
             <SpacetimeBackground />
             <Navbar />
@@ -66,7 +64,7 @@ html { font-family: var(--font-mono); }
             <Footer />
             <SearchMenu />
           </ThemeProvider>
-        </SupabaseDataProvider>
+        
       </body>
     </html>
   )

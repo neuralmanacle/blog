@@ -10,6 +10,16 @@ export interface Project {
 export const projects: Project[] = [
   {
     imageSrc:
+      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Automotive%20audio%20middleware%20architecture%2C%20multichannel%20speaker%20routing%2C%20real-time%20DSP%20signal%20flow%2C%20embedded%20Linux%20system%2C%20minimal%20technical%20diagram%2C%20dark%20background&image_size=landscape_16_9",
+    title: "Buss — Automotive Audio Middleware",
+    description:
+      "Automotive audio middleware for real-time processing, multichannel routing, audio policy and embedded systems integration.",
+    techStack: ["C++", "CMake", "DSP", "Embedded Linux"],
+    githubUrl: "https://github.com/neuralmanacle/buss",
+    projectUrl: "/projects/buss",
+  },
+  {
+    imageSrc:
       "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Granular%20audio%20synthesizer%20interface%20with%20waveform%20grain%20particles%20visualization%2C%20JUCE%20C%2B%2B%20plugin%20design%2C%20minimal%20retro%20aesthetic%2C%20dark%20background&image_size=landscape_16_9",
     title: "Drizel — Granular Synthesizer",
     description:

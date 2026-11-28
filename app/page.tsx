@@ -20,9 +20,9 @@ export default function Page() {
   return (
     <main className="relative z-10">
       <Hero
-        title="Audio Software Engineer"
+        title="Audio Systems Engineer"
         tagline="in a synthetic dream"
-        description="I build and document audio plugins with C++ and JUCE, focusing on real-time DSP and computational music synthesis while exploring audio ML, embedded neural networks, and game audio."
+        description="Building and documenting audio systems in C++, exploring real-time DSP, automotive audio, embedded systems, and computational music."
         primaryCta={{ label: "Explore Projects", href: "#projects" }}
         secondaryCta={{ label: "Read Articles", href: "#field-notes" }}
       />
