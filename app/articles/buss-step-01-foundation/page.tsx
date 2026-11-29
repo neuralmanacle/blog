@@ -5,6 +5,7 @@ import Link from "next/link"
 import ArticleTags from "@/components/article-tags"
 import MarkdownArticleContent from "@/components/markdown-article-content"
 import RevealOnView from "@/components/reveal-on-view"
+import VideoExplanation from "@/components/video-explanation"
 
 const title =
   "Buss — Step 01: Establishing the Foundation of an Automotive Audio Middleware Platform"
@@ -59,6 +60,11 @@ export default async function ArticlePage() {
             <div className="my-6 border-t border-neutral-200 dark:border-neutral-800" />
 
             <MarkdownArticleContent source={body} />
+            <VideoExplanation
+              videoId="2aXbAdD_YJk"
+              startAtSeconds={269}
+              title="Buss Step 01: Establishing the Foundation"
+            />
             <ArticleTags />
           </div>
         </RevealOnView>
