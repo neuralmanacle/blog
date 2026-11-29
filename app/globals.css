@@ -101,6 +101,12 @@ html:not(.dark) :not(pre) > code {
   font-size: 0.88em;
 }
 
+html.dark .code-block-container,
+html.dark pre,
+html.dark code {
+  background: #000 !important;
+}
+
 .markdown-article-content .katex-display {
   box-sizing: border-box;
   max-width: 100%;
@@ -623,7 +629,7 @@ article.prose {
     Consolas,
     monospace !important;
 
-  font-size: 16.9px !important;
+  font-size: 18.9px !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
   letter-spacing: 0 !important;
@@ -676,8 +682,7 @@ html:not(.dark) .code-block-container {
 }
 
 /* Dark mode */
-.dark .code-block-container {
-  background: #24292E !important;
+html.dark .code-block-container {
   border-color: #414141 !important;
 }
 
@@ -688,7 +693,7 @@ html:not(.dark) .code-block-container {
   }
 
   .code-block-container pre code {
-    font-size: 15.6px !important;
+    font-size: 17.6px !important;
     line-height: 1.55 !important;
   }
 }

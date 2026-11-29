@@ -30,6 +30,7 @@ export const metadata: Metadata = {
 
 const bussArticleHrefs = new Set([
   "/articles/introducing-buss",
+  "/articles/buss-step-01-foundation",
 ])
 
 const bussArticles = articles.filter(

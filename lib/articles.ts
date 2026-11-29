@@ -83,6 +83,14 @@ export function getFieldNotes(): FieldNote[] {
 
 export const articles: Article[] = [
   {
+    date: "November 29, 2026",
+    title: "Buss Step 01: Establishing the Foundation",
+    href: "/articles/buss-step-01-foundation",
+    takeaway:
+      "A look at the C++20 audio types, format metadata, buffer ownership, and engineering infrastructure behind Buss's first development phase.",
+    tags: ["tech", "dsp", "audio", "c++", "automotive", "embedded"],
+  },
+  {
     date: "November 28, 2026",
     title: "Introducing Buss: Exploring Automotive Audio",
     href: "/articles/introducing-buss",

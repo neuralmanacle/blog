@@ -4,6 +4,7 @@ import rehypeKatex from "rehype-katex"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import CodeBlock from "@/components/code-block"
+import Flowchart from "@/components/flowchart"
 
 const linkClass =
   "text-emerald-500 underline decoration-emerald-400/50 underline-offset-4 dark:text-emerald-300"
@@ -57,16 +58,21 @@ const components: Components = {
   code: async ({ children, className }) => {
     const language = /language-([\w-]+)/.exec(className ?? "")?.[1]
     if (language) {
+      const code = String(children).replace(/\n$/, "")
+      if (language === "flowchart") {
+        return <Flowchart source={code} />
+      }
+
       return (
         <CodeBlock
-          language={language}
-          code={String(children).replace(/\n$/, "")}
+          language={language === "tree" ? "text" : language}
+          code={code}
         />
       )
     }
 
     return (
-      <code className="rounded bg-neutral-100 px-1 py-0.5 text-[0.85em] dark:bg-white/10">
+      <code className="rounded bg-neutral-100 px-1 py-0.5 text-[0.85em] dark:bg-black">
         {children}
       </code>
     )
