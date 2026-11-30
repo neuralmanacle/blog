@@ -3,6 +3,13 @@ import { Badge } from "@/components/ui/badge"
 
 const readingBooks = [
   {
+    title: "The Scientist and Engineer's Guide to Digital Signal Processing",
+    author: "Steven W. Smith",
+    cover: "/bookcoverdsp.jpeg",
+    alt: "The Scientist and Engineer's Guide to Digital Signal Processing cover",
+    description: "Studying the foundations of digital signal processing through clear explanations and practical examples.",
+  },
+  {
     title: "A Tour of C++, Third Edition",
     author: "Bjarne Stroustrup",
     cover: "/atourofc++.jpg",

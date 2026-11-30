@@ -15,6 +15,15 @@ export interface Book {
 
 export const books: Book[] = [
   {
+    title: "The Scientist and Engineer's Guide to Digital Signal Processing",
+    author: "Steven W. Smith",
+    publishedYear: 1997,
+    coverUrl: "/bookcoverdsp.jpeg",
+    wikiUrl: "https://www.dspguide.com/",
+    status: "reading",
+    category: "tech"
+  },
+  {
     title: "The Zahir",
     author: "Paulo Coelho",
     publishedYear: 2005,
